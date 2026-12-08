@@ -10,14 +10,16 @@
         return;
     }
 
-    // Set the class before the DOM is ready to avoid showing the production logo first.
-    document.documentElement.classList.add("non-production-site");
+    function updateSiteIdentity() {
+        // Use the actual test logo instead of recoloring the production image.
+        document.querySelectorAll("img.jimmy_logo").forEach(function (logo) {
+            logo.src = "/images/gojimmypi-test.svg";
+        });
 
-    if (host !== testHost) {
-        return;
-    }
+        if (host !== testHost) {
+            return;
+        }
 
-    function showTestSiteBanner() {
         var banner = document.querySelector(".preview-banner");
         if (!banner) {
             banner = document.createElement("div");
@@ -33,7 +35,7 @@
         if (!document.querySelector("img.jimmy_logo")) {
             var logo = document.createElement("img");
             logo.className = "jimmy_logo test-site-banner-logo";
-            logo.src = "/images/gojimmypi.svg";
+            logo.src = "/images/gojimmypi-test.svg";
             logo.alt = "";
             banner.appendChild(logo);
         }
@@ -52,9 +54,9 @@
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", showTestSiteBanner, { once: true });
+        document.addEventListener("DOMContentLoaded", updateSiteIdentity, { once: true });
     } else {
-        showTestSiteBanner();
+        updateSiteIdentity();
     }
 })();
 

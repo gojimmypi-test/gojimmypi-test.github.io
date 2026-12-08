@@ -81,11 +81,6 @@ html.dark .preview-banner a,
     color: #9ecbff !important;
 }
 
-/* Recolor the existing logo on every non-production host, including localhost. */
-html.non-production-site img.jimmy_logo {
-    filter: hue-rotate(120deg);
-}
-
 /* Use the same high-contrast warning colors in both light and dark themes. */
 html .preview-banner.test-site-banner {
     background-color: #ffdf85 !important;
