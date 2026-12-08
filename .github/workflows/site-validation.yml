@@ -26,6 +26,9 @@ jobs:
         run: |
             bundle exec github-pages versions
 
+      - name: Test hostname-aware preview banner
+        run: node --test scripts/test-site-hostname.js
+
       - name: Verify archive stub pages exist
         run: |
             bash ./scripts/gen_year_archives.sh --check

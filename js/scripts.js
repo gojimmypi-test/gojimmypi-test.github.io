@@ -1,5 +1,63 @@
 /* file: /js/scripts.js */
 
+/* Detect the actual serving host, including for committed, pre-rendered tag pages. */
+(function () {
+    var productionHost = "gojimmypi.github.io";
+    var testHost = "gojimmypi-test.github.io";
+    var host = window.location.hostname;
+
+    if (host === productionHost) {
+        return;
+    }
+
+    // Set the class before the DOM is ready to avoid showing the production logo first.
+    document.documentElement.classList.add("non-production-site");
+
+    if (host !== testHost) {
+        return;
+    }
+
+    function showTestSiteBanner() {
+        var banner = document.querySelector(".preview-banner");
+        if (!banner) {
+            banner = document.createElement("div");
+            banner.classList.add("preview-banner");
+            document.body.insertBefore(banner, document.body.firstChild);
+        }
+
+        // Reuse a configured preview banner, if present, instead of duplicating it.
+        banner.classList.add("test-site-banner");
+        banner.textContent = "";
+
+        // Some pre-rendered tag pages do not have a header logo.
+        if (!document.querySelector("img.jimmy_logo")) {
+            var logo = document.createElement("img");
+            logo.className = "jimmy_logo test-site-banner-logo";
+            logo.src = "/images/gojimmypi.svg";
+            logo.alt = "";
+            banner.appendChild(logo);
+        }
+
+        var label = document.createElement("strong");
+        label.textContent = "TEST SITE";
+        banner.appendChild(label);
+        banner.appendChild(document.createTextNode(" - "));
+
+        var link = document.createElement("a");
+        // Keep the exact path, query and fragment, but always use the trusted production origin.
+        link.href = "https://" + productionHost + window.location.pathname +
+            window.location.search + window.location.hash;
+        link.textContent = "View this page on the production site";
+        banner.appendChild(link);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", showTestSiteBanner, { once: true });
+    } else {
+        showTestSiteBanner();
+    }
+})();
+
 /* NOTE: Similar (not identical) site UI init + cookies + lightbox code exists in js/global.infinite.toc.min.js.
    This file uses baseUrl = window.SITE_BASEURL || "", and has a slightly different ".toggle-link" handler. */
 
