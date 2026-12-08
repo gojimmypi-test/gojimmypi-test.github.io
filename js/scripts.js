@@ -11,7 +11,8 @@
     }
 
     function updateSiteIdentity() {
-        // Use the actual test logo instead of recoloring the production image.
+        /* Use the actual test logo instead of recoloring the production image.
+         * Reminder gojimmypi-test.svg is also assigned in _includes/header.html */
         document.querySelectorAll("img.jimmy_logo").forEach(function (logo) {
             logo.src = "/images/gojimmypi-test.svg";
         });

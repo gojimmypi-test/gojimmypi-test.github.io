@@ -80,6 +80,8 @@ test("production keeps its original logo and does not add a test banner", () => 
     assert.equal(body.children.length, 0);
 });
 
+/* Reminder gojimmypi-test.svg is also set in liquid syntax in _includes/header.html, so if you change the test logo, update those too. */
+
 test("test tag page gets a banner, fallback logo and corresponding production link", () => {
     const { body } = run("gojimmypi-test.github.io");
     assert.equal(body.children.length, 1);
