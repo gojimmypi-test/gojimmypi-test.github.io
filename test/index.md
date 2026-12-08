@@ -16,6 +16,4 @@ The repo at [gojimmypi-test/gojimmypi-test.github.io](https://github.com/gojimmy
 
 ---
 
-`JTAG`
-    
-
+`test`
