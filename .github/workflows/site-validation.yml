@@ -77,8 +77,8 @@ jobs:
       - name: Check generated internal links
         run: python3 scripts/check_internal_links.py "$RUNNER_TEMP/jekyll-link-check"
 
-      - name: Check staging sitemap
-        run: python3 scripts/check_sitemap.py "$RUNNER_TEMP/jekyll-link-check" --staging
+      - name: Check staging sitemaps
+        run: python3 scripts/check_sitemap.py "$RUNNER_TEMP/jekyll-link-check" --staging --fixtures
 
       - name: Build and validate actual GitHub Pages staging policy
         env:
@@ -87,7 +87,7 @@ jobs:
         run: |
           # Match branch-based publishing with the shared configuration.
           bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-staging"
-          python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-staging" --staging
+          python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-staging" --staging --fixtures
           python3 scripts/check_site_metadata.py "$RUNNER_TEMP/pages-staging" --staging --fixtures
 
       - name: Build and validate actual GitHub Pages production policy
@@ -97,5 +97,5 @@ jobs:
         run: |
           # Simulated identity only. Build local checkout; never deploy.
           bundle exec github-pages build --source "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/pages-production"
-          python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-production"
+          python3 scripts/check_sitemap.py "$RUNNER_TEMP/pages-production" --fixtures
           python3 scripts/check_site_metadata.py "$RUNNER_TEMP/pages-production" --fixtures
