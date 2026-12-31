@@ -16,4 +16,5 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/sitemap-posts.xml' | absolute_url }}
 {% endif -%}

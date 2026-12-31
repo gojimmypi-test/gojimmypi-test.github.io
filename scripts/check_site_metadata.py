@@ -95,6 +95,27 @@ def prepare_fixtures():
         lines += ["---"]
         (folder / (name + ".html")).write_text("\n".join(lines) + "\n", encoding="ascii")
 
+    # Use real posts so the GitHub Pages renderer exercises article eligibility
+    # and explicit content modification dates, not filesystem timestamps.
+    for name, extra in {
+        "published": {},
+        "modified": {"last_modified_at": "2021-02-03 00:00:00 +0000"},
+        "excluded": {"sitemap": False},
+        "noindex": {"noindex": True},
+        "unpublished": {"published": False},
+    }.items():
+        data = {
+            "title": "SEO CI article " + name,
+            "description": "Temporary article sitemap regression fixture.",
+            "date": "2020-01-02 00:00:00 +0000",
+            "permalink": "/seo-ci-post-" + name + "/",
+            **extra,
+        }
+        lines = ["---"] + [f"{key}: {json.dumps(value)}" for key, value in data.items()]
+        lines += ["---", "Temporary article sitemap regression fixture."]
+        (Path("_posts") / ("2020-01-02-seo-ci-post-" + name + ".md")).write_text(
+            "\n".join(lines) + "\n", encoding="ascii")
+
 
 def normalized(value):
     # jekyll-seo-tag may apply Markdown smart punctuation and HTML escaping
