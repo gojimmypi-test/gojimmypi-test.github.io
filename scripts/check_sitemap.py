@@ -50,6 +50,12 @@ def check_posts(root, main_entries, staging, fixtures, errors):
         meta.feed(target.read_text(encoding="utf-8", errors="replace"))
         if meta.redirect or meta.noindex or meta.canonical != [loc]:
             continue
+        # Standalone documentation pages can also have Article JSON-LD.
+        # The rendered GitHub source links identify actual Jekyll posts.
+        source_prefix = "https://github.com/gojimmypi/gojimmypi.github.io/tree/master/"
+        if not any(link.startswith(source_prefix) and "_posts" in
+                   unquote(link[len(source_prefix):]).split("/") for link in meta.source):
+            continue
         for raw in meta.jsonld:
             data = json.loads(raw)
             if not isinstance(data, dict) or data.get("@type") not in ("BlogPosting", "Article", "TechArticle"):
